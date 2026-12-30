@@ -1,8 +1,11 @@
 flowchart TD
-    H["Inimene: eesmärk"] --> A["Haiku: eeltöö"]
+    H["Inimene: eesmärk"] <-->|Häälsõnumid| VO["Codexi häälsuhtlus (ChatGPT)"]
+    H <-->|Tekst| J["Workspace: jututuba ja töölogi"]
+    VO <-->|Häälsõnumid| J
+    J --> A["Haiku: eeltöö"]
     A --> C["Codex: keelekontroll"]
     C --> O["Opus 5.6: tööjaotus"]
-    subgraph S["Sonnet 5.6: 1 kuni N teostajat"]
+    subgraph S["Sonnet 5.6: 1 kuni N koodineegrit"]
         direction LR
         S1["Sonnet 1"] 
         S2["Sonnet 2"]
@@ -23,8 +26,7 @@ flowchart TD
     E --> PY["Pythoni skriptid"]
     PY --> SV["Server: paigaldus"]
     SV --> T["Kontrollitud tulemus"]
-    T --> H
-    J["Workspace: jututuba ja töölogi"] -.-> A
+    T --> J
     J -.-> C
     J -.-> O
     J -.-> R
