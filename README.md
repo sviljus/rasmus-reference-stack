@@ -168,7 +168,19 @@ Ma tean, et kasutad Fable'it. Tee endale väike võrdlustest, et selgitada, kas 
 
 Kõigepealt loe [Aldouse üldist töökorda](https://github.com/sviljus/Aldous/blob/main/AGENTS.md). [Jututuba](https://github.com/sviljus/Aldous/blob/main/02-jututuba.md) hoiab vastused õiges lõimes; [töölogi](https://github.com/sviljus/Aldous/blob/main/03-toologi.md) näitab tegelikku seisu; [üleandmise reegel](https://github.com/sviljus/Aldous/blob/main/04-takistus-ja-uleandmine.md) aitab vahetada tegijat ilma kogu vestlust uuesti lugemata.
 
-Keelejuhised on ASD-STE100 ehk Simplified Technical English põhimõtete kohandus eesti keelele, mitte väide, et eesti tekst vastab ingliskeelse standardi kontrollsõnastikule. [Ametlik standard](https://www.asd-ste100.org/). Kasutusjuhendi [peatükimall](wip/_kasutusjuhendi-peatukk-mall.md), [issue mall](docs/harness/issue-mall.md), [megaplaan](wip/_megaplan-mall.md) ja [testitav kirjeldus](wip/_testitav-kirjeldus.md) pärinevad Huxleyst 30.12.2026 seisuga. Need on muutuvad dokumendid ja siin on kuupäevastatud koopiad, mitte automaatselt uuenev allikas.
+Meie kasutatav [eestikeelne keele- ja kirjutamisjuhis](docs/harness/07-keeled.md) kohandab ASD-STE100 põhimõtted eesti keelele (vt ka [ametlikku ASD-STE100 Simplified Technical English standardit](https://www.asd-ste100.org/)). See ei tähenda, et eesti tekst vastaks ingliskeelse standardi kontrollsõnastikule. Kasutusjuhendi [peatükimall](wip/_kasutusjuhendi-peatukk-mall.md), [issue mall](docs/harness/issue-mall.md), [megaplaan](wip/_megaplan-mall.md) ja [testitav kirjeldus](wip/_testitav-kirjeldus.md) pärinevad Huxleyst 30.12.2026 seisuga. Need on muutuvad dokumendid ja siin on kuupäevastatud koopiad, mitte automaatselt uuenev allikas.
+
+### Kasutusjuhend, testid ja ekraanipildid käivad koos
+
+See on üks tähtsamaid töövõtteid. Kui kirjutad koodi, kirjuta samal ajal ka kasutusjuhend selle muudatuse kohta. Ära jäta seda projekti lõppu. Iga kasutajale nähtava funktsiooni kohta tee järgmised sammud.
+
+1. Koosta mdBookis juhendi toorik [peatükimalli](wip/_kasutusjuhendi-peatukk-mall.md) järgi. Pane kirja eeltingimused, täpsed sammud ja oodatav tulemus.
+2. Kirjuta Playwrighti test samale kasutusvoole: õige sisend, piirjuhtum ja vigane sisend. Test peab kontrollima päriselt toimivat kasutajaliidest. Genereeri ekraanipildid sellest samast testist, mitte käsitsi eraldi.
+3. Lase Codexil toorik [eestikeelsete keelereeglite](docs/harness/07-keeled.md) järgi inimloetavaks kirjutada. Ära muuda nupunimesid, väljanimesid ega kontrollitud käitumist.
+4. Võrdle lõplikku juhendit genereeritud ekraanipiltidega ning proovi juhendi sammud läbi. Kontrolli, et pilt, tekst ja tegelik rakendus räägivad sama juttu.
+5. Pane juhend, test ja pildid koos muudatusega reposse. Ehita mdBook ning kontrolli lingid. Kui muudatus pole kasutajale nähtav, märgi kasutusjuhendi osas „Ei kehti“ koos põhjusega.
+
+Täpsemalt: [Huxley dokumentatsioonijuhend §7, §10 ja §11](docs/harness/14-dokumentatsioon.md). Nii tekib kasutusjuhend töö käigus ja seda saab ka edaspidi testidega ajakohasena hoida.
 
 ## 5. Sinu lisastäkk: Microsoft Fabric
 
