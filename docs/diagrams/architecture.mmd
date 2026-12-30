@@ -1,0 +1,28 @@
+flowchart LR
+  H["Rasmus"] --> V["ChatGPT: hääl"]
+  H --> W["Workspace: tööruum"]
+  V --> W
+  W --> T["Codex: tekst"]
+  W --> S["Sonnet: sisuline töö"]
+  W --> O["Opus: ülevaatus"]
+  W --> A["Haiku: eeltöö"]
+  subgraph WS["Workspace'i teenused"]
+    U["React"] --> R["Ruuter"]
+    R --> Q["Resql"]
+    Q --> P[("PostgreSQL")]
+    C["CronManager"] --> R
+    R --> L["LiteLLM"]
+    L --> M["Ollama: Qwen/Gemma"]
+  end
+  W --> U
+  subgraph F["Rasmuse analüütika"]
+    X["Failid / lähteandmed"] --> D["DuckDB / Python"]
+    X --> F1["Fabric: Lakehouse"]
+    F1 --> F2["Warehouse / SQL"]
+    F2 --> F3["Power BI mudel"]
+    F3 --> F4["Aruanne"]
+  end
+  H --> D
+  H --> F1
+  S -. "analüüsikavand" .-> D
+  O -. "tulemuse kontroll" .-> F4
