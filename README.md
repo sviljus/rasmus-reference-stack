@@ -170,6 +170,18 @@ Kõigepealt loe [Aldouse üldist töökorda](https://github.com/sviljus/Aldous/b
 
 Meie kasutatav [eestikeelne keele- ja kirjutamisjuhis](docs/harness/07-keeled.md) kohandab ASD-STE100 põhimõtted eesti keelele (vt ka [ametlikku ASD-STE100 Simplified Technical English standardit](https://www.asd-ste100.org/)). See ei tähenda, et eesti tekst vastaks ingliskeelse standardi kontrollsõnastikule. Kasutusjuhendi [peatükimall](wip/_kasutusjuhendi-peatukk-mall.md), [issue mall](docs/harness/issue-mall.md), [megaplaan](wip/_megaplan-mall.md) ja [testitav kirjeldus](wip/_testitav-kirjeldus.md) pärinevad Huxleyst 30.12.2026 seisuga. Need on muutuvad dokumendid ja siin on kuupäevastatud koopiad, mitte automaatselt uuenev allikas.
 
+### Küsimuste lahendamine ja inimese otsus
+
+Et inimene ei peaks terve päeva pisiasjadele vastama, on otsustamisel kindel järjekord.
+
+1. Kui agendil tekib küsimus, kontrollib ta esmalt lähteülesannet ja olemasolevaid otsuseid. Seejärel arutab ta küsimust teiste pädevate agentidega samas jututoa lõimes.
+2. Agendid esitavad koordinaatorile kokkulepitud lahenduse või põhjendatud alternatiivid.
+3. Koordinaator kontrollib, kas lahendus vastab lähteülesandele ja jääb oma otsustuspädevusse. Kui jah ja agendid jõudsid kokkuleppele, fikseerib ta otsuse ning töö jätkub.
+4. Kui kokkulepet ei saavutata või koordinaator leiab, et otsus kuulub inimesele, vormistab ta **inimesele suunatud küsimuse** Workspace'i Küsimuste vaates. Üks küsimus, üks otsus. Lisa lühike kontekst, 2–4 sisulist vastusevarianti, soovitus ja põhjendus. Ära jäta küsimust terminali või suvalisse jututoa lõime.
+5. Oota inimese otsust ainult selle sõltuvuse osas. Jätka sõltumatut tööd. Salvesta otsus töölogisse ja viita sellele järgmistes ülesannetes.
+
+Näiteks kui kaks mudelit ei jõua kokkuleppele, milline on ettevõtte müügitulu definitsioon, peab ärireegli kinnitama inimene. Kui nad lepivad kokku, kuidas kinnitatud definitsiooni SQL-is testida, piisab koordinaatori kontrollist.
+
 ### Kasutusjuhend, testid ja ekraanipildid käivad koos
 
 See on üks tähtsamaid töövõtteid. Kui kirjutad koodi, kirjuta samal ajal ka kasutusjuhend selle muudatuse kohta. Ära jäta seda projekti lõppu. Iga kasutajale nähtava funktsiooni kohta tee järgmised sammud.
