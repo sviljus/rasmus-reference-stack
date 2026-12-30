@@ -104,7 +104,7 @@ Versioonid on arendusharu konfiguratsiooni hetkeseis 30.12.2026, mitte tõend, e
 | TEDI React / Core | 21.0.0 / 6.13.0 | Kasutajaliidese komponendid; [TEDI](https://github.com/TEDI-Design-System/react) |
 | marked / Day.js | 18.4.4 / 1.11.23 | Markdown ja kuupäevad; [marked](https://marked.js.org/), [Day.js](https://day.js.org/) |
 | Python | 3.13 (buildis 3.13.18) | Väikesed teenused ja skriptid; [Python](https://www.python.org/) |
-| LiteLLM | 1.113.1 | Ühine mudelite API; päris serveri gateway versioon kontrollimata. [LiteLLM](https://github.com/BerriAI/litellm) |
+| LiteLLM | 1.113.1 | Ühine mudelite API; suunab päringud valitud mudeliteenusele. [LiteLLM](https://github.com/BerriAI/litellm) |
 | Ollama | Täpne serveriversioon kontrollimata | Kohalikud mudelid; [Ollama](https://ollama.com/) |
 | Qwen / Gemma | Qwen 3.5 9B Q4_K_M (6,55 GB), Gemma 4 E2B (4,59 GB) | Kohalikud CPU-mudelid; katsetatud 4096 kontekstiühikuga. [Qwen](https://github.com/QwenLM), [Gemma](https://ai.google.dev/gemma) |
 | Docker Engine / Compose | 29.10.2 / 5.8.1 (soovitatud värsked versioonid) | Teenuste käivitamine; [Engine](https://docs.docker.com/engine/release-notes/29/), [Compose](https://github.com/docker/compose/releases/latest) |
@@ -160,7 +160,7 @@ Kui alustad ainult Fabricu ja Claude Code'iga, pole sul VPS-i ega kohalikke mude
 | Koodi ja analüüsi sõltumatu ülevaatus | Claude Opus (kasutatud märge 5.6) | Kontrollib eeldusi, arvutusi, koodi ja testitõendeid. Autor ei kinnita enda tööd. |
 | Sisuline teostus | Claude Sonnet (kasutatud märge 5.6) | SQL, Python, kood, analüüs ja testid. |
 | Eeltöö | Claude Haiku (5.x perekond; täpne variant sõltub kontost) | Veebiotsingud, töökaartide mustandid, viidete korrastamine, lihtsad küsimused. Allikad kontrollitakse üle. |
-| Odav kohalik abikiht | Qwen ja Gemma | Lihtsad mustandid ja liigendus; inimese või tugevama mudeli kontroll on vajalik. |
+| Odavad kohalikud mudelid (tokenikulu ei kajastu eraldi rahalise tasuna) | Qwen ja Gemma | Lihtsad mustandid ja liigendus; inimese või tugevama mudeli kontroll on vajalik. |
 
 Need on kasutatud või soovitatud rollid ja seansis kasutatud mudelitähised, mitte väide, et iga selline versioon on sinu kontol saadaval. Vali mudel kliendi tegelikust mudelivalikust: [Claude Code](https://code.claude.com/docs/), [Codex](https://openai.com/codex/). Ära kuluta Opust töö peale, mille odavam mudel teeb sama hästi. Samas ära anna olulist ärireegli otsust mudelile ainult seetõttu, et see vastab enesekindlalt.
 
