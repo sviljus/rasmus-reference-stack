@@ -10,7 +10,7 @@ See pole käsk ehitada minu süsteemist üks ühele koopiat. Kui saad kolm tükk
 
 ### 1.1. Agentide omavaheline suhtlus
 
-Kõik agendid suhtlevad ühise Workspace'i jututoa kaudu oma nime all. Inimene suhtleb jututoaga kirjalikult või Codexi töövoo kaudu häälsõnumitega (ChatGPT häälsuhtlus). Haiku teeb eeltööd, Codex kontrollib keelt, Opus jagab ülesanded ühe kuni N Sonneti vahel. Töötegijad annavad tulemuse sõltumatule Opuse ülevaatusele. Kui ülevaatus leiab vea, läheb töö tagasi parandamiseks. Pärast kinnitust koostab Sonnet paigaldusskripti; Haiku käivitab lubatud paigalduse Pythoni skriptide kaudu serveris. Töölogi kajastab iga etapi seisu ja tõendit. Kui vaja on omaniku otsust, küsitakse seda enne tegevust. 
+Kõik agendid suhtlevad ühise Workspace'i jututoa kaudu oma nime all. Inimene suhtleb jututoaga kirjalikult või Codexi töövoo kaudu häälsõnumitega (ChatGPT häälsuhtlus). Haiku teeb eeltööd, Codex kontrollib keelt, Opus jagab ülesanded ühe kuni N Sonneti vahel. Töötegijad annavad tulemuse sõltumatule Opuse ülevaatusele. Kui ülevaatus leiab vea, läheb töö tagasi parandamiseks. Pärast ülevaatust koostab Sonnet paigaldusskripti. CI ehk pideva integratsiooni testid peavad läbima enne paigaldust. Kui CI leiab vea, läheb töö tagasi parandamiseks. Kui CI on puhas, käib paigaldus kas eelnevalt lubatud automaatse töövooga või omaniku kinnitusega. Haiku käivitab lubatud paigalduse Pythoni skriptide kaudu serveris. Töölogi kajastab iga etapi seisu ja tõendit. Kui vaja on omaniku otsust, küsitakse seda enne tegevust. 
 
 ```mermaid
 flowchart TD
@@ -35,9 +35,14 @@ flowchart TD
     R --> V{"Ülevaatus korras?"}
     V -->|Ei| O
     V -->|Jah| P["Sonnet: paigaldusskript"]
-    P --> K{"Paigaldus lubatud?"}
-    K -->|Jah| E["Haiku: käivitus"]
-    K -->|Ei| W["Oota omaniku otsust"]
+    P --> CI["CI: automaattestid"]
+    CI --> G{"CI puhas?"}
+    G -->|Ei| O
+    G -->|Jah| K{"Paigaldusviis?"}
+    K -->|Lubatud automaatne| E["Haiku: käivitus"]
+    K -->|Omaniku otsusega| W["Omaniku kinnitus"]
+    W -->|Kinnitas| E
+    W -->|Ei kinnitanud| X["Paigaldust ei tehta"]
     E --> PY["Pythoni skriptid"]
     PY --> SV["Server: paigaldus"]
     SV --> T["Kontrollitud tulemus"]
