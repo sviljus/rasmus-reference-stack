@@ -62,7 +62,7 @@ Allpool on minu Workspace'i võrdlusarhitektuur ja sinu jaoks soovituslik Fabric
 
 ```mermaid
 flowchart LR
-  H["Rasmus"] --> U
+  H["Kasutaja"] --> U
   subgraph WS["Workspace'i teenused"]
     U["React"] --> R["Ruuter"]
     R --> Q["Resql"]
