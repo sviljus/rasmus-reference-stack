@@ -10,14 +10,17 @@ See pole käsk ehitada minu süsteemist üks ühele koopiat. Kui saad kolm tükk
 
 ### 1.1. Agentide omavaheline suhtlus
 
-Kõik agendid suhtlevad ühise Workspace'i jututoa kaudu oma nime all. Haiku teeb eeltööd, Codex kontrollib keelt, Opus jagab ülesanded ühe kuni N Sonneti vahel. Töötegijad annavad tulemuse sõltumatule Opuse ülevaatusele. Kui ülevaatus leiab vea, läheb töö tagasi parandamiseks. Pärast kinnitust koostab Sonnet paigaldusskripti; Haiku käivitab lubatud paigalduse Pythoni skriptide kaudu serveris. Töölogi kajastab iga etapi seisu ja tõendit. Kui vaja on omaniku otsust, küsitakse seda enne tegevust. 
+Kõik agendid suhtlevad ühise Workspace'i jututoa kaudu oma nime all. Inimene suhtleb jututoaga kirjalikult või Codexi töövoo kaudu häälsõnumitega (ChatGPT häälsuhtlus). Haiku teeb eeltööd, Codex kontrollib keelt, Opus jagab ülesanded ühe kuni N Sonneti vahel. Töötegijad annavad tulemuse sõltumatule Opuse ülevaatusele. Kui ülevaatus leiab vea, läheb töö tagasi parandamiseks. Pärast kinnitust koostab Sonnet paigaldusskripti; Haiku käivitab lubatud paigalduse Pythoni skriptide kaudu serveris. Töölogi kajastab iga etapi seisu ja tõendit. Kui vaja on omaniku otsust, küsitakse seda enne tegevust. 
 
 ```mermaid
 flowchart TD
-    H["Inimene: eesmärk"] --> A["Haiku: eeltöö"]
+    H["Inimene: eesmärk"] <-->|Häälsõnumid| VO["Codexi häälsuhtlus (ChatGPT)"]
+    H <-->|Tekst| J["Workspace: jututuba ja töölogi"]
+    VO <-->|Häälsõnumid| J
+    J --> A["Haiku: eeltöö"]
     A --> C["Codex: keelekontroll"]
     C --> O["Opus 5.6: tööjaotus"]
-    subgraph S["Sonnet 5.6: 1 kuni N teostajat"]
+    subgraph S["Sonnet 5.6: 1 kuni N koodineegrit"]
         direction LR
         S1["Sonnet 1"] 
         S2["Sonnet 2"]
@@ -38,8 +41,7 @@ flowchart TD
     E --> PY["Pythoni skriptid"]
     PY --> SV["Server: paigaldus"]
     SV --> T["Kontrollitud tulemus"]
-    T --> H
-    J["Workspace: jututuba ja töölogi"] -.-> A
+    T --> J
     J -.-> C
     J -.-> O
     J -.-> R
