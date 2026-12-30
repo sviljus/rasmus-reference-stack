@@ -20,7 +20,7 @@ flowchart TD
     J --> A["Haiku: eeltöö"]
     A --> C["Codex: keelekontroll"]
     C --> O["Opus 5.6: tööjaotus"]
-    subgraph S["Sonnet 5.6: 1 kuni N koodineegrit"]
+    subgraph S["Sonnet 5.6: 1 kuni N koodinekut"]
         direction LR
         S1["Sonnet 1"] 
         S2["Sonnet 2"]
