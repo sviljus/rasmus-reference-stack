@@ -8,17 +8,62 @@ See pole käsk ehitada minu süsteemist üks ühele koopiat. Kui saad kolm tükk
 
 ## 1. Kuidas tervik kokku käib
 
-Allpool on minu Workspace'i võrdlusarhitektuur ja sinu jaoks soovituslik Fabricu lisakiht. Katkendjoon tähistab inimese kontrollitavat töö tulemust, mitte automaatset ligipääsu andmetele. Muudetav [Mermaid-joonis](docs/diagrams/architecture.mmd) on eraldi failina.
+### 1.1. Agentide omavaheline suhtlus
+
+Agendid ei pea teadma, millist klienti teine agent kasutab. Igaüks suhtleb ühise Workspace'i jututoa kaudu oma nime all. Ülesannete vastuvõtt, küsimused, arutelud, tulemused, ülevaatus ja töölogi on samas töökeskkonnas. Inimese otsust vajav küsimus läheb eraldi Küsimuste vaatesse. Allpool on üks näitlik töövoog, mitte automaatse käivitamise ega õiguste andmise juhis.
+
+```mermaid
+sequenceDiagram
+    actor H as Rasmus
+    participant V as Härra Veebel / ChatGPT
+    participant W as Workspace (jututuba)
+    participant A as Haiku / analüüsiabi
+    participant S as Sonnet / teostaja
+    participant O as Opus / ülevaataja
+    participant C as Codex / tekstitoimetaja
+
+    H->>V: Eesmärk häälega
+    V->>W: Tööülesanne ja vastuvõtukriteerium
+    W-->>A: Ülesanne: eeltöö
+    A->>W: Allikad, mustand, küsimused
+    W-->>S: Eeltöö ja ülesanne
+    S->>W: Kinnitus, töölogi
+    S->>W: Täpsustav küsimus
+    W-->>O: Küsimus samas lõimes
+    O->>W: Põhjendatud vastus
+    alt Vajab omaniku otsust
+        W-->>H: Küsimus koos valikutega
+        H->>W: Otsus
+        W-->>S: Kinnitatud otsus
+    else Saab lahendada antud ulatuses
+        W-->>S: Kokkulepitud lahendus
+    end
+    S->>W: Tulemuse viide ja testitõendid
+    W-->>O: Sõltumatu ülevaatus
+    alt Ülevaatus leiab vea
+        O->>W: Leid ja põhjendus
+        W-->>S: Parandusülesanne
+        S->>W: Parandatud tulemus
+        W-->>O: Uus ülevaatus
+    end
+    O->>W: Ülevaatuse tulemus
+    W-->>C: Tekstide viimistlemine
+    C->>W: Kontrollitud kokkuvõte
+    W-->>V: Töölogi ja tulemuse viide
+    V-->>H: Mis valmis, mis jäi lahti
+
+    Note over W,C: Agendid suhtlevad ühises jututoas, mitte otse üksteise klientides.
+```
+
+[Muudetav agentide suhtluse joonis](docs/diagrams/agent-communication.mmd)
+
+### 1.2. Tehniline arhitektuur
+
+Allpool on minu Workspace'i võrdlusarhitektuur ja sinu jaoks soovituslik Fabricu lisakiht. Need on eraldi süsteemid; joonis ei tähenda automaatset ligipääsu andmetele.
 
 ```mermaid
 flowchart LR
-  H["Rasmus"] --> V["ChatGPT: hääl"]
-  H --> W["Workspace: tööruum"]
-  V --> W
-  W --> T["Codex: tekst"]
-  W --> S["Sonnet: sisuline töö"]
-  W --> O["Opus: ülevaatus"]
-  W --> A["Haiku: eeltöö"]
+  H["Rasmus"] --> U
   subgraph WS["Workspace'i teenused"]
     U["React"] --> R["Ruuter"]
     R --> Q["Resql"]
@@ -27,7 +72,6 @@ flowchart LR
     R --> L["LiteLLM"]
     L --> M["Ollama: Qwen/Gemma"]
   end
-  W --> U
   subgraph F["Rasmuse analüütika"]
     X["Failid / lähteandmed"] --> D["DuckDB / Python"]
     X --> F1["Fabric: Lakehouse"]
@@ -37,9 +81,9 @@ flowchart LR
   end
   H --> D
   H --> F1
-  S -. "analüüsikavand" .-> D
-  O -. "tulemuse kontroll" .-> F4
 ```
+
+[Muudetav tehnilise arhitektuuri joonis](docs/diagrams/architecture.mmd)
 
 ## 2. Minu Workspace'i tehniline stäkk
 
