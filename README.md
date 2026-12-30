@@ -107,7 +107,7 @@ Versioonid on arendusharu konfiguratsiooni hetkeseis 30.12.2026, mitte tõend, e
 | LiteLLM | 1.113.1 | Ühine mudelite API; päris serveri gateway versioon kontrollimata. [LiteLLM](https://github.com/BerriAI/litellm) |
 | Ollama | Täpne serveriversioon kontrollimata | Kohalikud mudelid; [Ollama](https://ollama.com/) |
 | Qwen / Gemma | Qwen 3.5 9B Q4_K_M (6,55 GB), Gemma 4 E2B (4,59 GB) | Kohalikud CPU-mudelid; katsetatud 4096 kontekstiühikuga. [Qwen](https://github.com/QwenLM), [Gemma](https://ai.google.dev/gemma) |
-| Docker / Compose | Täpne hosti versioon kontrollimata | Teenuste käivitamine; [Docker](https://docs.docker.com/compose/) |
+| Docker Engine / Compose | 29.10.2 / 5.8.1 (soovitatud värsked versioonid) | Teenuste käivitamine; [Engine](https://docs.docker.com/engine/release-notes/29/), [Compose](https://github.com/docker/compose/releases/latest) |
 | Debian | 13 | Serveri operatsioonisüsteem; [Debian](https://www.debian.org/) |
 | Vitest / Playwright / ESLint | 5.1.2 / 1.66.0 / 10.17.0 | Testimine, brauseritestid ja koodikontroll; [Vitest](https://vitest.dev/), [Playwright](https://playwright.dev/), [ESLint](https://eslint.org/) |
 | Git, GitHub Issues / PR / Actions | Teenus | Kood, töökaardid, ülevaatus ja CI; [GitHub Docs](https://docs.github.com/) |
@@ -119,6 +119,22 @@ Ruuter kirjeldab, mis järjekorras teenuseid kutsuda. Resql annab andmebaasipär
 
 **Muu Bürostacki kihistus:** TIM (0.5.0-alpha), DataMapper (0.2.1-alpha) ja FileFerry (0.2.2-alpha) on dokumenteeritud valikuliste komponentidena, mitte praeguse põhikoosseisu teenustena. XTR sobib SOAP/X-tee integratsioonidele; selle versioon pole siin kontrollitud. Vt [TIM](https://github.com/turnerrainer/TIM), [DataMapper](https://github.com/turnerrainer/DataMapper), [FileFerry](https://github.com/turnerrainer/FileFerry), [XTR](https://github.com/turnerrainer/XTR). Vali ainult vajaduse järgi.
 
+### Milleks on LiteLLM ja Ollama?
+
+**Ollama** on mudelite käitamise mootor. See laeb kohalikku mällu Qweni või Gemma ning arvutab mudeli vastuse CPU või GPU abil. Kui kasutad vaid üht kohalikku mudelit, võib rakendus pöörduda otse Ollama poole. Ollama mudelite mälus hoidmist saab määrata [keep_alive parameetriga](https://docs.ollama.com/faq).
+
+**LiteLLM** on ühine mudelite API ehk vahenduskiht. Rakendus saadab päringu ühise liidese kaudu ning LiteLLM suunab selle valitud mudeli teenusele, näiteks Ollamale. Ollama teeb arvutuse ja LiteLLM vahendab vastuse tagasi. Kui tahad lisada või vahetada mudelipakkujat, ei pea iga kliendi koodi ümber tegema. LiteLLM ei käita mudelit ise. Juhul kui kasutad ainult Fabricut ja Claude Code'i, ei pea kumbagi tingimata paigaldama. [LiteLLM](https://github.com/BerriAI/litellm) · [Ollama](https://ollama.com/).
+
+```mermaid
+flowchart LR
+    W["Workspace / klient"] -->|"Ühine mudeli API"| L["LiteLLM"]
+    L -->|"Mudeli päring"| O["Ollama"]
+    O --> M["Qwen / Gemma"]
+    M -->|"Vastus"| O
+    O --> L
+    L --> W
+```
+
 ## 3. Mille peal see jookseb
 
 Minu näites on valitud Contabo Cloud VPS 8 (2026), Euroopa piirkond. Paketi avalikud näitajad:
@@ -129,9 +145,9 @@ Minu näites on valitud Contabo Cloud VPS 8 (2026), Euroopa piirkond. Paketi ava
 | RAM | 24 GB |
 | Ketas | 300 GB SSD või 150 GB NVMe (valik; tegelik tellitud ketas kinnitamata) |
 | Võrguühendus | 600 Mbit/s |
-| Hind | 12,70 €/kuu avalikult kuvatud Euroopa hind koos käibemaksuga kontrolli ajal |
+| Hind | 12,70 €/kuu |
 
-[Contabo Euroopa paketid](https://contabo.com/en-us/locations/europe/) · [Hinnakiri](https://contabo.com/en-us/pricing/). Tegelik arve, ketta valik, maks ja lepingu pikkus võivad erineda; ära käsitle tabelihinda minu arve summana. Fabricu mahutasu ja AI tellimused on eraldi.
+[Contabo Euroopa paketid](https://contabo.com/en-us/locations/europe/) · [Hinnakiri](https://contabo.com/en-us/pricing/). Paketi hind võib sõltuda asukohast, maksudest ja lepingust. Fabricu mahutasu ja AI tellimused on eraldi.
 
 Kui alustad ainult Fabricu ja Claude Code'iga, pole sul VPS-i ega kohalikke mudeleid alguses üldse vaja. Kasuta arvutit, GitHubi ja Fabricu katsetööruumi. Kui tahad päriselt taustateenuseid ja kohalikke mudeleid, vii need eraldi VPS-ile. Ei maksa oma sülearvutit kümne konteineri ja kahe mudeliga hingetuks ajada. Koormust mõõda enne uue paketi ostmist.
 
