@@ -10,49 +10,41 @@ See pole käsk ehitada minu süsteemist üks ühele koopiat. Kui saad kolm tükk
 
 ### 1.1. Agentide omavaheline suhtlus
 
-Agendid ei pea teadma, millist klienti teine agent kasutab. Igaüks suhtleb ühise Workspace'i jututoa kaudu oma nime all. Ülesannete vastuvõtt, küsimused, arutelud, tulemused, ülevaatus ja töölogi on samas töökeskkonnas. Inimese otsust vajav küsimus läheb eraldi Küsimuste vaatesse. Allpool on üks näitlik töövoog, mitte automaatse käivitamise ega õiguste andmise juhis.
+Kõik agendid suhtlevad ühise Workspace'i jututoa kaudu oma nime all. Haiku teeb eeltööd, Codex kontrollib keelt, Opus jagab ülesanded ühe kuni N Sonneti vahel. Töötegijad annavad tulemuse sõltumatule Opuse ülevaatusele. Kui ülevaatus leiab vea, läheb töö tagasi parandamiseks. Pärast kinnitust koostab Sonnet paigaldusskripti; Haiku käivitab lubatud paigalduse Pythoni skriptide kaudu serveris. Töölogi kajastab iga etapi seisu ja tõendit. Kui vaja on omaniku otsust, küsitakse seda enne tegevust. 
 
 ```mermaid
-sequenceDiagram
-    actor H as Rasmus
-    participant V as Härra Veebel / ChatGPT
-    participant W as Workspace (jututuba)
-    participant A as Haiku / analüüsiabi
-    participant S as Sonnet / teostaja
-    participant O as Opus / ülevaataja
-    participant C as Codex / tekstitoimetaja
-
-    H->>V: Eesmärk häälega
-    V->>W: Tööülesanne ja vastuvõtukriteerium
-    W-->>A: Ülesanne: eeltöö
-    A->>W: Allikad, mustand, küsimused
-    W-->>S: Eeltöö ja ülesanne
-    S->>W: Kinnitus, töölogi
-    S->>W: Täpsustav küsimus
-    W-->>O: Küsimus samas lõimes
-    O->>W: Põhjendatud vastus
-    alt Vajab omaniku otsust
-        W-->>H: Küsimus koos valikutega
-        H->>W: Otsus
-        W-->>S: Kinnitatud otsus
-    else Saab lahendada antud ulatuses
-        W-->>S: Kokkulepitud lahendus
+flowchart TD
+    H["Inimene: eesmärk"] --> A["Haiku: eeltöö"]
+    A --> C["Codex: keelekontroll"]
+    C --> O["Opus 5.6: tööjaotus"]
+    subgraph S["Sonnet 5.6: 1 kuni N teostajat"]
+        direction LR
+        S1["Sonnet 1"] 
+        S2["Sonnet 2"]
+        SN["Sonnet N"]
     end
-    S->>W: Tulemuse viide ja testitõendid
-    W-->>O: Sõltumatu ülevaatus
-    alt Ülevaatus leiab vea
-        O->>W: Leid ja põhjendus
-        W-->>S: Parandusülesanne
-        S->>W: Parandatud tulemus
-        W-->>O: Uus ülevaatus
-    end
-    O->>W: Ülevaatuse tulemus
-    W-->>C: Tekstide viimistlemine
-    C->>W: Kontrollitud kokkuvõte
-    W-->>V: Töölogi ja tulemuse viide
-    V-->>H: Mis valmis, mis jäi lahti
-
-    Note over W,C: Agendid suhtlevad ühises jututoas, mitte otse üksteise klientides.
+    O --> S1
+    O --> S2
+    O --> SN
+    S1 --> R["Opus 5.6: ülevaatus"]
+    S2 --> R
+    SN --> R
+    R --> V{"Ülevaatus korras?"}
+    V -->|Ei| O
+    V -->|Jah| P["Sonnet: paigaldusskript"]
+    P --> K{"Paigaldus lubatud?"}
+    K -->|Jah| E["Haiku: käivitus"]
+    K -->|Ei| W["Oota omaniku otsust"]
+    E --> PY["Pythoni skriptid"]
+    PY --> SV["Server: paigaldus"]
+    SV --> T["Kontrollitud tulemus"]
+    T --> H
+    J["Workspace: jututuba ja töölogi"] -.-> A
+    J -.-> C
+    J -.-> O
+    J -.-> R
+    J -.-> P
+    J -.-> E
 ```
 
 [Muudetav agentide suhtluse joonis](docs/diagrams/agent-communication.mmd)
