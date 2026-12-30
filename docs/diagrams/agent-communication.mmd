@@ -20,9 +20,14 @@ flowchart TD
     R --> V{"Ülevaatus korras?"}
     V -->|Ei| O
     V -->|Jah| P["Sonnet: paigaldusskript"]
-    P --> K{"Paigaldus lubatud?"}
-    K -->|Jah| E["Haiku: käivitus"]
-    K -->|Ei| W["Oota omaniku otsust"]
+    P --> CI["CI: automaattestid"]
+    CI --> G{"CI puhas?"}
+    G -->|Ei| O
+    G -->|Jah| K{"Paigaldusviis?"}
+    K -->|Lubatud automaatne| E["Haiku: käivitus"]
+    K -->|Omaniku otsusega| W["Omaniku kinnitus"]
+    W -->|Kinnitas| E
+    W -->|Ei kinnitanud| X["Paigaldust ei tehta"]
     E --> PY["Pythoni skriptid"]
     PY --> SV["Server: paigaldus"]
     SV --> T["Kontrollitud tulemus"]
