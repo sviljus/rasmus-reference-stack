@@ -1,8 +1,8 @@
 # Rasmus Reference Stack
 
-Rasmus, tere!
+Rasmus,
 
-Panin sulle kirja selle, millest minu enda tööruum koosneb, ja selle, mida ma sinu asemel andmeanalüütika jaoks juurde võtaksin. Mõte on selles, et sa ei peaks pool aastat ratast leiutama. Minu süsteemis on agendid, kes suhtlevad omavahel, arutavad ülesandeid, teevad tööd ja vaatavad üksteise tulemused üle. Mina sekkun siis, kui on vaja päriselt midagi otsustada. Sama töökorraldus võib analüütikas väga hästi toimida. Kas kõik komponendid on sulle vajalikud või mitte, selgub katse-eksituse meetodil.
+panin sulle kirja selle, millest minu enda tööruum koosneb, ja selle, mida ma sinu asemel andmeanalüütika jaoks juurde võtaksin. Mõte on selles, et sa ei peaks pool aastat ratast leiutama. Minu süsteemis on agendid, kes suhtlevad omavahel, arutavad ülesandeid, teevad tööd ja vaatavad üksteise tulemused üle. Mina sekkun siis, kui on vaja päriselt midagi otsustada. Sama töökorraldus võib analüütikas väga hästi toimida. Kas kõik komponendid on sulle vajalikud või mitte, selgub katse-eksituse meetodil.
 
 See pole käsk ehitada minu süsteemist üks ühele koopiat. Kui saad kolm tükki kokku ja asi töötab, ära hakka neljandat lihtsalt ilu pärast külge kruvima.
 
