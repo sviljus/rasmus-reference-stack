@@ -104,7 +104,7 @@ Versioonid on arendusharu konfiguratsiooni hetkeseis 30.12.2026, mitte tõend, e
 | TEDI React / Core | 21.0.0 / 6.13.0 | Kasutajaliidese komponendid; [TEDI](https://github.com/TEDI-Design-System/react) |
 | marked / Day.js | 18.4.4 / 1.11.23 | Markdown ja kuupäevad; [marked](https://marked.js.org/), [Day.js](https://day.js.org/) |
 | Python | 3.13 (buildis 3.13.18) | Väikesed teenused ja skriptid; [Python](https://www.python.org/) |
-| LiteLLM | 1.113.1 testikeskkonna mock | Ühine mudelite API; päris serveri gateway versioon kontrollimata. [LiteLLM](https://github.com/BerriAI/litellm) |
+| LiteLLM | 1.113.1 | Ühine mudelite API; päris serveri gateway versioon kontrollimata. [LiteLLM](https://github.com/BerriAI/litellm) |
 | Ollama | Täpne serveriversioon kontrollimata | Kohalikud mudelid; [Ollama](https://ollama.com/) |
 | Qwen / Gemma | Qwen 3.5 9B Q4_K_M (6,55 GB), Gemma 4 E2B (4,59 GB) | Kohalikud CPU-mudelid; katsetatud 4096 kontekstiühikuga. [Qwen](https://github.com/QwenLM), [Gemma](https://ai.google.dev/gemma) |
 | Docker / Compose | Täpne hosti versioon kontrollimata | Teenuste käivitamine; [Docker](https://docs.docker.com/compose/) |
