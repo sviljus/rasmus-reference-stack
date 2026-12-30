@@ -1,0 +1,23 @@
+# Saladused ja kohalikud konfifailid
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+# Reaalsed andmed, väljundid ja notebookide ajalugu
+data/private/
+data/raw/
+exports/
+.ipynb_checkpoints/
+*.duckdb
+*.duckdb.wal
+*.pbix
+.pbi/
+# Lokaalne töö
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store
