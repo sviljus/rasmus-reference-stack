@@ -113,6 +113,8 @@ Versioonid on arendusharu konfiguratsiooni hetkeseis 30.12.2026, mitte tõend, e
 | Git, GitHub Issues / PR / Actions | Teenus | Kood, töökaardid, ülevaatus ja CI; [GitHub Docs](https://docs.github.com/) |
 | mdBook / Mermaid | Täpne versioon kontrollimata | Juhendid ja tekstina hallatavad joonised; [mdBook](https://rust-lang.github.io/mdBook/), [Mermaid](https://mermaid.js.org/) |
 
+**React ja Node.js ei ole mingi usuküsimus.** Vali vabalt raamistik ja keel, mida ise tunned või armastad kasutada. Mina võtsin Reacti ja Node.js-i üsna suvalisel praktilisel põhjusel: need on levinud ning LLM-id oskavad nendega hästi töötada. Kui sinu agent saab teise tehnoloogiaga paremini hakkama, kasuta seda. Hoia liidesed ja andmelepingud selged, siis ei ole kogu stäkk raamistikku kinni ehitatud.
+
 Ruuter kirjeldab, mis järjekorras teenuseid kutsuda. Resql annab andmebaasipäringule REST-liidese. Nii ei pea kasutajaliidese või aruande muutmise pärast kogu süsteemi ümber kirjutama. Resql on õige nimi (mitte PreSQL). Agendikliendid kasutavad väikest eraldi Python-kuulajat. Häälsuhtlus käib ChatGPT kaudu, tekst ja kooditöö Codexi/Claude Code'i kaudu. Agenditööruum, lähtekood ja Fabricu andmed on eri asjad.
 
 **Muu Bürostacki kihistus:** TIM (0.5.0-alpha), DataMapper (0.2.1-alpha) ja FileFerry (0.2.2-alpha) on dokumenteeritud valikuliste komponentidena, mitte praeguse põhikoosseisu teenustena. XTR sobib SOAP/X-tee integratsioonidele; selle versioon pole siin kontrollitud. Vt [TIM](https://github.com/turnerrainer/TIM), [DataMapper](https://github.com/turnerrainer/DataMapper), [FileFerry](https://github.com/turnerrainer/FileFerry), [XTR](https://github.com/turnerrainer/XTR). Vali ainult vajaduse järgi.
