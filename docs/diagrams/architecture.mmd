@@ -1,11 +1,5 @@
 flowchart LR
-  H["Rasmus"] --> V["ChatGPT: hääl"]
-  H --> W["Workspace: tööruum"]
-  V --> W
-  W --> T["Codex: tekst"]
-  W --> S["Sonnet: sisuline töö"]
-  W --> O["Opus: ülevaatus"]
-  W --> A["Haiku: eeltöö"]
+  H["Rasmus"] --> U
   subgraph WS["Workspace'i teenused"]
     U["React"] --> R["Ruuter"]
     R --> Q["Resql"]
@@ -14,7 +8,6 @@ flowchart LR
     R --> L["LiteLLM"]
     L --> M["Ollama: Qwen/Gemma"]
   end
-  W --> U
   subgraph F["Rasmuse analüütika"]
     X["Failid / lähteandmed"] --> D["DuckDB / Python"]
     X --> F1["Fabric: Lakehouse"]
@@ -24,5 +17,3 @@ flowchart LR
   end
   H --> D
   H --> F1
-  S -. "analüüsikavand" .-> D
-  O -. "tulemuse kontroll" .-> F4
